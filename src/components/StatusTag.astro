@@ -1,0 +1,6 @@
+---
+// Small label such as "Shipped" or "In progress". Used on cards and case studies.
+import { statusLabel } from "../utils";
+const { status } = Astro.props;
+---
+<span class={`status status--${status}`}>{statusLabel[status]}</span>

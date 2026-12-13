@@ -1,0 +1,24 @@
+---
+// "All projects" page: entries grouped by `group` (set in each entry's front matter).
+import Base from "../../layouts/Base.astro";
+import ProjectList from "../../components/ProjectList.astro";
+import { getCollection } from "astro:content";
+
+const all = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const groups = ["Data to agents", "Local infrastructure", "Research and agents", "Software"]
+  .map((name) => ({ name, entries: all.filter((e) => e.data.group === name) }))
+  .filter((g) => g.entries.length > 0);
+---
+<Base title="Personal projects" description="Personal projects by area: data to agents, local infrastructure, research, software.">
+  <main class="wrap narrow">
+    <p class="kicker">Projects</p>
+    <h1 class="page-title">Personal projects, by area</h1>
+    <p class="lede">Everything here is built in my own time. The source for all of it is on GitHub.</p>
+    {groups.map((g) => (
+      <section class="sec">
+        <h2>{g.name}</h2>
+        <ProjectList entries={g.entries} />
+      </section>
+    ))}
+  </main>
+</Base>

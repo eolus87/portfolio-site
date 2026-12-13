@@ -1,0 +1,18 @@
+---
+// A plain list of work entries (title, one-line summary, status).
+// Entries with page: false are shown without a link.
+import StatusTag from "./StatusTag.astro";
+import { url } from "../utils";
+const { entries } = Astro.props;
+---
+<ul class="list">
+  {entries.map((e) => (
+    <li>
+      <span class="list__t">
+        {e.data.page ? <a href={url(`/projects/${e.id}/`)}>{e.data.title}</a> : (e.data.repo ? <a href={e.data.repo}>{e.data.title}</a> : e.data.title)}
+      </span>
+      <StatusTag status={e.data.status} />
+      <span class="list__d">{e.data.summary}</span>
+    </li>
+  ))}
+</ul>

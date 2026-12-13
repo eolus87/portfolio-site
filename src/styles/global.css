@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Site styles. One file, plain CSS. Colours and fonts are the variables below:
+   change them here and the whole site follows.
+   ========================================================================== */
+:root {
+  --bg: #faf8f4;        /* page background (warm off-white) */
+  --ink: #1b1a17;       /* main text */
+  --muted: #5e5a52;     /* secondary text */
+  --line: #e4dfd5;      /* borders */
+  --accent: #b4492d;    /* terracotta accent */
+  --card: #ffffff;
+  --serif: "Fraunces Variable", Georgia, serif;
+  --sans: "Inter Variable", system-ui, sans-serif;
+  --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; margin: 0; }
+code { font-family: var(--mono); font-size: 0.85em; }
+img { max-width: 100%; height: auto; }
+
+/* ---- Layout ---- */
+.top { display: flex; justify-content: space-between; align-items: baseline; max-width: 70rem; margin: 0 auto; padding: 1.5rem; }
+.top__name { font: 600 1.05rem var(--serif); color: var(--ink); text-decoration: none; }
+.top nav a { margin-left: 1.8rem; color: var(--muted); font-size: 0.9rem; text-decoration: none; }
+.top nav a:hover { color: var(--accent); }
+.wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.5rem 5rem; }
+.narrow { max-width: 46rem; }
+.foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; max-width: 70rem; margin: 0 auto; padding: 2rem 1.5rem; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--line); }
+.foot a { color: var(--muted); }
+
+/* ---- Text bits ---- */
+.kicker { margin: 0; color: var(--accent); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 40rem; }
+.page-title { font-size: clamp(2rem, 5vw, 3rem); margin: 0.8rem 0 1.2rem; }
+.mono { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+.note { color: var(--muted); font-size: 0.9rem; }
+
+/* ---- Buttons ---- */
+.btn { display: inline-block; margin: 0.6rem 0.6rem 0 0; padding: 0.65rem 1.4rem; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 0.85rem; font-weight: 500; text-decoration: none; }
+.btn--ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+
+/* ---- Home ---- */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4rem; align-items: center; padding: 3rem 0 1rem; }
+.hero h1 { font-size: clamp(2.3rem, 6vw, 4rem); margin: 0 0 1rem; }
+.tagline { margin: 0 0 1.5rem; font: 500 1.35rem/1.4 var(--serif); }
+.tagline em, .lede em { font-style: italic; color: var(--accent); }
+.portrait { width: 320px; height: 320px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .portrait { order: -1; width: 200px; height: 200px; } }
+
+.sec { margin-top: 4.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.num { margin: 0; font: 1rem var(--serif); color: var(--accent); }
+.sec h2 { font-size: 1.9rem; margin: 0.3rem 0 1rem; }
+.sec .note { margin: 0 0 1.5rem; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.2rem; }
+.card { display: flex; flex-direction: column; gap: 0.4rem; padding: 1.5rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; color: inherit; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(27, 26, 23, 0.09); }
+.card h3 { font-size: 1.3rem; margin: 0.4rem 0; }
+.card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+.status { display: inline-block; align-self: flex-start; padding: 0.1rem 0.6rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.status--shipped { color: #1f6b3a; border-color: #b9dcc4; background: #eef8f1; }
+.status--in-progress { color: #8a5a00; border-color: #ecd6a2; background: #fdf6e3; }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; align-items: center; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.list__t { font: 600 1.15rem var(--serif); }
+.list__t a { color: var(--ink); text-decoration: none; }
+.list__t a:hover { color: var(--accent); }
+.list__d { grid-column: 1; color: var(--muted); font-size: 0.92rem; }
+
+.three { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem; }
+.three p { margin: 0; color: var(--muted); }
+.three strong { display: block; color: var(--ink); font: 600 1.15rem var(--serif); margin-bottom: 0.4rem; }
+
+/* ---- Case study pages ---- */
+.case .page-title { font-size: clamp(2rem, 5vw, 2.9rem); }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.5rem; margin: 2rem 0 0; padding: 1.2rem 0; border-block: 1px solid var(--line); font-size: 0.88rem; }
+.meta dt { color: var(--muted); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.meta dd { margin: 0.2rem 0 0; }
+.prose h2 { font-size: 1.7rem; margin: 3rem 0 1rem; }
+.prose p, .prose li { max-width: 42rem; }
+.prose img { display: block; margin: 1.5rem 0 0.4rem; border: 1px solid var(--line); border-radius: 10px; }
+.prose em { color: var(--muted); }
+.prose table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); font-size: 0.9rem; }
+.prose th, .prose td { text-align: left; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose th { color: var(--muted); font-size: 0.75rem; font-weight: 600; }
+
+/* A row of numbered steps (used in case studies; see glaucoma-pipeline.md) */
+.flow { list-style: none; margin: 1.5rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.7rem; }
+.flow li { padding: 0.9rem 0.8rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: 0.85rem; max-width: none; }
+.flow li span { display: block; color: var(--accent); font: 0.85rem var(--serif); }
+.flow--stack { grid-template-columns: 1fr; }
+.flow--stack li { font-size: 0.95rem; }
+
+/* ---- About ---- */
+.about-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem; align-items: start; padding-top: 1rem; }
+.about-head .portrait { width: 140px; height: 140px; }
+@media (max-width: 640px) { .about-head { grid-template-columns: 1fr; } }
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+.timeline .when { color: var(--muted); font-size: 0.85rem; }
+.timeline p { margin: 0.1rem 0 0; color: var(--muted); font-size: 0.92rem; }
+.timeline a { color: var(--ink); }
+@media (max-width: 560px) { .timeline li { grid-template-columns: 1fr; gap: 0.1rem; } }

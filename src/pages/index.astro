@@ -1,0 +1,55 @@
+---
+// Home page. Featured projects come from src/content/projects (featured: true).
+import Base from "../layouts/Base.astro";
+import StatusTag from "../components/StatusTag.astro";
+import ProjectList from "../components/ProjectList.astro";
+import { getCollection } from "astro:content";
+import { url } from "../utils";
+
+const all = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const featured = all.filter((e) => e.data.featured);
+const more = all.filter((e) => !e.data.featured);
+---
+<Base>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>AI manager, engineer and enthusiast.</h1>
+        <p class="tagline">I care about everything that trains, predicts, computes, calculates and <em>goes fast</em>.</p>
+        <p class="lede">
+          I lead AI engineering in a Formula 1 team, and I'm a maker, builder and nerd at heart.
+          I care more about the <em>what</em> than the how: agree the goal and why it matters, and
+          with a good team the how follows. I like to own the whole pipeline, from messy data to
+          the finished thing, and to surprise people when it works.
+        </p>
+        <p>
+          <a class="btn" href={url("/about/")}>About me</a>
+        </p>
+      </div>
+      <img class="portrait" src={url("/images/nicolas.jpg")} alt="Nicolas Gutierrez" width="320" height="320" />
+    </section>
+
+    <section class="sec">
+      <p class="num">01</p>
+      <h2>Selected personal projects</h2>
+      <p class="note">Built in my own time. My day-to-day work is confidential, so it isn't here.</p>
+      <div class="cards">
+        {featured.map((e) => (
+          <a class="card" href={url(`/projects/${e.id}/`)}>
+            <StatusTag status={e.data.status} />
+            <h3>{e.data.title}</h3>
+            <p>{e.data.summary}</p>
+            {e.data.stack && <p class="mono">{e.data.stack}</p>}
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="sec">
+      <p class="num">02</p>
+      <h2>More personal projects</h2>
+      <ProjectList entries={more} />
+      <p class="note"><a href={url("/projects/")}>All projects, by area →</a></p>
+    </section>
+  </main>
+</Base>

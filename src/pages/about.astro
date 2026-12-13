@@ -1,0 +1,103 @@
+---
+// About page. Everything here comes from the owner's LinkedIn profile.
+// To add a paper or a job, add one line to the matching list below.
+import Base from "../layouts/Base.astro";
+import { url } from "../utils";
+
+const roles = [
+  { when: "2026 – now", what: "Lead AI Engineer, Alpine F1 Team", note: "AI strategy and roadmaps, scoping AI engineering projects from model research to deployment, research of new technologies, choosing and mentoring people for the group." },
+  { when: "2023 – now", what: "Data Science Team Lead, Alpine F1 Team", note: "Scoping and planning data science projects, architecture and technical guidance, mentoring junior colleagues." },
+  { when: "2020 – 2023", what: "Data Scientist, then Senior Data Scientist, Renault / Alpine F1 Team", note: "Machine learning and computer vision, time series, MLOps with Azure DevOps, Docker and MLflow. Code reviews and mentoring." },
+  { when: "2018 – 2020", what: "Telemetry Systems Specialist, Renault F1 Team", note: "Owner of the team's telemetry systems, automating deployment of configuration and software, supporting live race events." },
+  { when: "2018", what: "Consultant, Boeing Research & Technology Europe", note: "Reverse engineering, computed tomography and machine learning on customer data (contract via Altran)." },
+  { when: "2011 – 2018", what: "R&D Engineer, then Senior Engineer, FADA-CATEC (Seville)", note: "Structural health monitoring with fibre Bragg gratings, non-destructive testing, X-ray computed tomography, project management." },
+];
+
+const education = [
+  { when: "2015 – 2018", what: "PhD, aerospace engineering, University of Seville", note: "Structural health monitoring with fibre Bragg grating sensors. Doctor Cum Laude.", link: "https://idus.us.es/items/206a41dd-2b95-4ddd-acf6-78d9f3426c2e", linkText: "Thesis, in Spanish: Monitorización estructural SHM mediante redes de Bragg" },
+  { when: "2012 – 2013", what: "Master in electronics, signal processing and communications, University of Seville", note: "Final project: a low-cost, low-weight sensor interrogator." },
+  { when: "2005 – 2010", what: "Aeronautical engineering, University of Seville", note: "Including a year at KTH Royal Institute of Technology, Stockholm (2008–2009)." },
+];
+
+const papers = [
+  { year: 2019, title: "Fiber Bragg grating application to study an unmanned aerial system composite wing", venue: "Journal of Intelligent Material Systems and Structures", link: "https://journals.sagepub.com/doi/pdf/10.1177/1045389X19831357" },
+  { year: 2018, title: "Low weight additive manufacturing FBG accelerometer: design, characterization and testing", venue: "Measurement (Elsevier)", link: "https://www.sciencedirect.com/science/article/pii/S0263224117308011" },
+  { year: 2018, title: "Structural health monitoring strategies within metal AM parts: feasibility analysis on space structure", venue: "12th ECNDT, Gothenburg", link: "http://www.ecndt2018.com/abstract/structural-health-monitoring-strategies-within-metal-am-parts-feasibility-analysis-on-space-structure/" },
+  { year: 2018, title: "On the inspectionability of highly curved CFRP part by active infrared thermography", venue: "12th ECNDT, Gothenburg", link: "http://www.ecndt2018.com/abstract/on-the-inspectionability-of-highly-curved-cfrp-part-by-active-infrared-thermography/" },
+  { year: 2018, title: "Enhancing detectability and dimensional accuracy of multi-material parts' inspections for computed tomography", venue: "12th ECNDT, Gothenburg", link: "http://www.ecndt2018.com/abstract/enhancing-detectability-and-dimensional-accuracy-of-multi-material-parts-inspections-for-computed-tomography/" },
+  { year: 2016, title: "Strain monitoring on a composite aircraft cabin with fiber optic sensors", venue: "European Workshop on Structural Health Monitoring (EWSHM 2016)" },
+  { year: 2016, title: "On the structural testing monitoring of CFRP cockpit and concrete/CFRP pillar by FBG sensors", venue: "Advanced Engineering Materials (Wiley)" },
+  { year: 2015, title: "Computed tomography: image modification for reduction of inspection noise in metallic parts", venue: "13º Congreso Nacional de Ensayos No Destructivos" },
+  { year: 2015, title: "Automated defect detection in composite structures by infrared thermography", venue: "13º Congreso Nacional de Ensayos No Destructivos" },
+  { year: 2015, title: "Structural monitoring of wing from unmanned aerial system using FBG sensors", venue: "13º Congreso Nacional de Ensayos No Destructivos" },
+];
+---
+<Base title="About" description="Background, experience, education and publications.">
+  <main class="wrap narrow">
+    <section class="about-head">
+      <img class="portrait" src={url("/images/nicolas.jpg")} alt="Nicolas Gutierrez" width="160" height="160" />
+      <div>
+        <p class="kicker">About</p>
+        <h1 class="page-title">Nicolas Gutierrez</h1>
+        <p class="lede">
+          Data scientist and AI engineer with more than a decade of experience, based in the UK.
+          I lead AI engineering and data science at the Alpine F1 Team. Before that I did a PhD in
+          aerospace engineering, specialising in structural testing and fibre-optic sensing. That
+          research led to several publications and gave me a foundation in experimentation and
+          rigorous problem-solving that I still use every day.
+        </p>
+        <p>
+          <a class="btn" href="https://www.linkedin.com/in/nicolas-g-a8464734">LinkedIn</a>
+          <a class="btn btn--ghost" href="https://github.com/eolus87">GitHub</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>What I do</h2>
+      <p>
+        I lead a group that plans and delivers data science and AI projects end to end: research
+        of models, architecture, deployment, and the practices around them (CI/CD, MLOps, code review).
+        I enjoy designing system architectures and Docker-based deployments, and I am often the
+        person colleagues ask about Python, modelling and explaining technical things clearly.
+      </p>
+      <p>
+        I also teach data science and Python at university level. It keeps me close to the fundamentals.
+        Lecturer at Nebrija University, 2022–23. Languages: Spanish (native), English (fluent), French (good).
+      </p>
+    </section>
+
+    <section class="sec">
+      <h2>Experience</h2>
+      <ul class="timeline">
+        {roles.map((r) => <li><span class="when">{r.when}</span><div><strong>{r.what}</strong><p>{r.note}</p></div></li>)}
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2>Education</h2>
+      <ul class="timeline">
+        {education.map((r) => (
+          <li><span class="when">{r.when}</span><div>
+            <strong>{r.what}</strong>
+            <p>{r.note}</p>
+            {r.link && <p><a href={r.link}>{r.linkText}</a></p>}
+          </div></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2>Research and publications</h2>
+      <p>Three journal articles and conference papers from my time in aerospace research.</p>
+      <ul class="timeline">
+        {papers.map((p) => (
+          <li><span class="when">{p.year}</span><div>
+            <strong>{p.link ? <a href={p.link}>{p.title}</a> : p.title}</strong>
+            <p>{p.venue}</p>
+          </div></li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</Base>

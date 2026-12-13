@@ -1,0 +1,45 @@
+---
+// The shared shell of every page: <head>, fonts, header, footer.
+// To change the menu, edit the `nav` list below.
+// Fonts are served from this site (no requests to Google).
+import "@fontsource-variable/fraunces/wght.css";
+import "@fontsource-variable/fraunces/wght-italic.css";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/global.css";
+import { url } from "../utils";
+
+const { title, description = "Applied AI engineer and team lead. Agentic systems, evals and deployments on real data." } = Astro.props;
+const fullTitle = title ? `${title} · Nicolas Gutierrez` : "Nicolas Gutierrez";
+
+const nav = [
+  { label: "Projects", href: url("/projects/") },
+  { label: "About", href: url("/about/") },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={url("/images/nicolas.jpg")} />
+  </head>
+  <body>
+    <header class="top">
+      <a class="top__name" href={url("/")}>Nicolas Gutierrez</a>
+      <nav>
+        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      </nav>
+    </header>
+    <slot />
+    <footer class="foot">
+      <span>© Nicolas Gutierrez</span>
+      <span>
+        <a href="https://github.com/eolus87">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/nicolas-g-a8464734">LinkedIn</a>
+      </span>
+    </footer>
+  </body>
+</html>

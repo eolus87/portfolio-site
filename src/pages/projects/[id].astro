@@ -1,0 +1,29 @@
+---
+// One page per entry in src/content/projects. The file name becomes the address,
+// e.g. glaucoma-pipeline.md -> /projects/glaucoma-pipeline/
+import Base from "../../layouts/Base.astro";
+import StatusTag from "../../components/StatusTag.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const entries = (await getCollection("projects")).filter((e) => e.data.page);
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={d.title} description={d.summary}>
+  <main class="wrap narrow case">
+    <p class="kicker">Case study · <StatusTag status={d.status} /></p>
+    <h1 class="page-title">{d.title}</h1>
+    <p class="lede">{d.summary}</p>
+    <dl class="meta">
+      {d.stack && <div><dt>Stack</dt><dd>{d.stack}</dd></div>}
+      {d.repo && <div><dt>Code</dt><dd><a href={d.repo}>GitHub repository</a></dd></div>}
+      {d.demo && <div><dt>Demo</dt><dd><a href={d.demo}>Live demo</a></dd></div>}
+    </dl>
+    <div class="prose"><Content /></div>
+  </main>
+</Base>
